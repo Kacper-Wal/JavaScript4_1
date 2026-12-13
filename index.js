@@ -25,6 +25,26 @@ app.get('/math/circle/:r', (req, res) => {
 
 //TODO2
 
+app.get('/math/rectangle/:width/:height', (req, res) => {
+
+  const width = Number(req.params.width);
+  const height = Number(req.params.height);
+
+  if (!Number.isFinite(width) || !Number.isFinite(height) ||
+      width <= 0 || height <= 0) {
+    return res.status(400).json({
+      error: 'Szerokość i wysokość muszą być liczbami dodatnimi'
+    });
+  }
+
+  const area = width * height;
+  const perimeter = 2 * (width + height);
+
+  return res.json({
+    area: area,
+    perimeter: perimeter
+  });
+});
 
 //TODO3
 
