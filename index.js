@@ -47,6 +47,43 @@ app.get('/math/rectangle/:width/:height', (req, res) => {
 });
 
 //TODO3
+app.get('/math/power/:base/:exponent', (req, res) => {
+
+  const base = Number(req.params.base);
+  const exponent = Number(req.params.exponent);
+
+  if (!Number.isFinite(base) || !Number.isFinite(exponent)) {
+    return res.status(400).json({
+      error: 'Złe dane wejściowe'
+    });
+  }
+
+  const result = Math.pow(base, exponent);
+
+  if (!Number.isFinite(result)) {
+    return res.status(400).json({
+      error: 'Złe dane wejściowe'
+    });
+  }
+
+  if (req.query.root === 'true') {
+
+    if (base < 0) {
+      return res.status(400).json({
+        error: 'Invalid input'
+      });
+    }
+
+    return res.json({
+      result: result,
+      root: Math.sqrt(base)
+    });
+  }
+
+  return res.json({
+    result: result
+  });
+});
 
 
 const PORT = process.env.PORT || 3000;
